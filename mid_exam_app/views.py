@@ -33,12 +33,13 @@ def sign_up(request):
             return redirect('signup_url')  
 
 
+
         user = User.objects.create(
             username = username,
             email = email,
             password=password1
         )
-        # user.set_password(password1)
+        user.set_password(password1)
         user.save()
 
     return render(request, 'midexam.html')
